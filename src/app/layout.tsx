@@ -1,37 +1,44 @@
-import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Inter, Inter_Tight } from "next/font/google";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const inter = Inter({
+  variable: "--font-inter",
   subsets: ["latin"],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const interTight = Inter_Tight({
+  variable: "--font-inter-tight",
   subsets: ["latin"],
+  weight: ["500", "600", "700"],
 });
+
+const title = "Caleb Omoijuanfo | Product Engineer";
+const description =
+  "Caleb Omoijuanfo is a product engineer with 7+ years of turning messy problems into web and mobile products people use, mostly in fintech.";
 
 export const metadata: Metadata = {
-  title: "Caleb Omoijuanfo | Full Stack Software Engineer",
-  description:
-    "Portfolio of Caleb Omoijuanfo - Full Stack Software Engineer with 7+ years of experience building scalable web and mobile applications. Specializing in React, React Native, Node.js, and TypeScript.",
+  title,
+  description,
   keywords: [
-    "web developer",
-    "full-stack",
-    "React",
-    "Next.js",
-    "TypeScript",
-    "portfolio",
+    "product engineer",
+    "fintech",
+    "MVP",
+    "web and mobile products",
+    "Caleb Omoijuanfo",
   ],
   authors: [{ name: "Caleb Omoijuanfo" }],
-  viewport: "width=device-width, initial-scale=1, maximum-scale=5",
   openGraph: {
-    title: "Caleb Omoijuanfo | Full Stack Software Engineer",
-    description:
-      "Full Stack Software Engineer with 7+ years of experience building scalable web and mobile applications.",
+    title,
+    description,
     type: "website",
   },
+};
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  maximumScale: 5,
 };
 
 export default function RootLayout({
@@ -41,9 +48,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
+      <body className={`${inter.variable} ${interTight.variable} antialiased`}>
         {children}
       </body>
     </html>
